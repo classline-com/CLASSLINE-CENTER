@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رزرو مشاوره | کلاس‌لاین</title>
+<meta name="theme-color" content="#050507">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+
+:root{--bg:#050507;--red:#ff2a3d;--line:rgba(255,255,255,.1);--text:#f5f2f2;--mut:#a99ea0;--ok:#22c55e;--warn:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{overflow-x:hidden}
+body{font-family:Vazirmatn,Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;min-height:100dvh;-webkit-text-size-adjust:100%;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+.bg{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;overflow:hidden;transform:translateZ(0);pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);animation:fl 16s ease-in-out infinite}
+.bg i:nth-child(1){width:520px;height:520px;background:#c1121f;opacity:.45;top:-220px;right:-120px}
+.bg i:nth-child(2){width:380px;height:380px;background:#4a0610;opacity:.8;bottom:-140px;left:-140px;animation-delay:-6s}
+.bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:46px 46px;opacity:.2;-webkit-mask-image:radial-gradient(ellipse at 50% 0,#000 5%,transparent 65%);mask-image:radial-gradient(ellipse at 50% 0,#000 5%,transparent 65%)}
+@keyframes fl{50%{transform:translate(40px,30px) scale(1.12)}}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#fff;background:rgba(255,255,255,.07);border:1px solid var(--line);height:38px;padding:0 14px;border-radius:12px}
+.back svg{width:16px}
+.top img{height:26px;display:block;filter:drop-shadow(0 0 12px rgba(255,42,61,.5))}
+h1{font-size:clamp(26px,7vw,38px);font-weight:900;margin:6px 0 4px;background:linear-gradient(180deg,#fff 30%,#ff8a95 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:13px;line-height:1.9}
+
+.steps{display:flex;align-items:center;gap:6px;margin:16px 0 4px}
+.st{flex:1;height:5px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;position:relative}
+.st::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ff2a3d,#ff7a59);transform:translateX(100%);transition:.5s}
+.st.on::after{transform:none}
+.sh{display:flex;align-items:center;gap:10px;margin:24px 2px 10px;font-size:15px;font-weight:800}
+.sh i{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font:800 13px Arial,sans-serif;font-style:normal;background:linear-gradient(135deg,#ff2a3d,#c4122a);box-shadow:0 6px 16px -6px var(--red)}
+.sh small{font-weight:400;color:var(--mut);font-size:12px}
+.pk{--t:#ff2a3d;--t20:rgba(255,42,61,.2);--t35:rgba(255,42,61,.35);--t55:rgba(255,42,61,.55);position:relative;display:flex;align-items:center;gap:12px;width:100%;margin-bottom:10px;padding:14px;border-radius:20px;text-align:right;font:inherit;color:inherit;cursor:pointer;
+  background:rgba(255,255,255,.04);border:1.5px solid var(--line);transition:.25s}
+.pk .ic{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:var(--t);background:var(--t20);border:1px solid var(--t35)}
+.pk .ic svg{width:24px;height:24px}
+.pk .mt{flex:1;min-width:0}
+.pk .nm{font:900 15px Arial,sans-serif;direction:ltr;text-align:right;letter-spacing:.4px}
+.pk .tg2{font-size:12px;color:var(--mut);margin-top:2px}
+.pk .pr{flex:none;text-align:left;direction:ltr}
+.pk .pr b{display:block;font:900 16px Arial,sans-serif;color:var(--t)}
+.pk .pr span{font-size:10.5px;color:var(--mut)}
+.pk .rd{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.25);transition:.2s}
+.pk[aria-checked="true"]{border-color:var(--t);background:linear-gradient(160deg,var(--t20),rgba(255,255,255,.04));box-shadow:0 14px 34px -18px var(--t)}
+.pk[aria-checked="true"] .rd{border-color:var(--t);background:radial-gradient(circle,var(--t) 45%,transparent 50%)}
+.fld{margin-bottom:12px}
+input{display:block;width:100%;font:inherit;font-size:16px!important;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;height:50px;padding:0 14px;outline:none;transition:.2s;-webkit-appearance:none;appearance:none}
+input::placeholder{color:#7d7275}
+input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,42,61,.16)}
+.fld label{display:block;font-size:12px;color:var(--mut);margin:0 2px 6px}
+.fld input{text-align:right}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.o{flex:1 1 auto;font:inherit;font-size:13px;font-weight:600;height:42px;padding:0 16px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--mut);cursor:pointer;transition:.2s;white-space:nowrap}
+.o[aria-checked="true"]{color:#fff;border-color:transparent;background:linear-gradient(135deg,#ff2a3d,#c4122a);box-shadow:0 8px 20px -10px var(--red)}
+.pv{margin-top:20px;padding:16px;border-radius:20px;border:1px dashed rgba(255,255,255,.2);background:rgba(0,0,0,.35)}
+.pv h4{font-size:12px;color:var(--mut);font-weight:600;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.pv pre{font:inherit;font-size:13px;line-height:2;white-space:pre-wrap;word-break:break-word;color:#fff}
+.go{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:58px;margin-top:16px;font:inherit;font-size:15.5px;font-weight:800;color:#fff;border:0;border-radius:18px;cursor:pointer;
+  background:linear-gradient(135deg,#ff2a3d,#c4122a);box-shadow:0 18px 36px -14px var(--red);overflow:hidden;transition:.25s}
+.go::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:sh 2.8s infinite}
+@keyframes sh{to{left:120%}}
+.go svg{width:22px}
+.go[disabled]{opacity:.4;filter:grayscale(.4);box-shadow:none;cursor:not-allowed}
+.go[disabled]::after{display:none}
+.cp{width:100%;height:46px;margin-top:10px;font:inherit;font-size:13px;font-weight:700;color:#fff;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);cursor:pointer}
+.hint{margin-top:12px;text-align:center;font-size:12px;color:var(--mut);line-height:1.9}
+.hint b{color:#fff;direction:ltr;display:inline-block}
+.err{color:#ffb4bb;font-size:12px;text-align:center;margin-top:10px;min-height:18px}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i></div>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./consulting.html" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>پکیج‌ها</a>
+    <img src="assets/logo.png" alt="CLASSLINE" onerror="this.onerror=null;this.src='assets/classline-logo.webp'">
+  </div>
+  <h1>رزرو مشاوره</h1>
+  <p class="lead">سه مرحله ساده؛ در پایان مستقیم وارد پیوی مشاور می‌شوی و پیام رزرو آماده فرستادن است.</p>
+  <div class="steps"><span class="st on" id="s1"></span><span class="st" id="s2"></span><span class="st" id="s3"></span></div>
+
+  <div class="sh"><i>1</i>انتخاب پکیج</div>
+  <div id="plans" role="radiogroup"></div>
+
+  <div class="sh"><i>2</i>مشخصات تو <small>(برای هماهنگی بهتر)</small></div>
+  <div class="fld"><label for="nm">نام و نام خانوادگی</label><input id="nm" type="text" autocomplete="name" maxlength="40" placeholder="مثلاً علی رضایی" style="text-align:right"></div>
+  <div class="fld"><label>پایه</label><div class="opts" id="grade" role="radiogroup"></div></div>
+  <div class="fld"><label>رشته</label><div class="opts" id="field" role="radiogroup"></div></div>
+  <div class="fld"><label>زمان مناسب برای تماس</label><div class="opts" id="time" role="radiogroup"></div></div>
+
+  <div class="sh"><i>3</i>ارسال به مشاور</div>
+  <div class="pv"><h4>پیش‌نمایش پیامی که فرستاده می‌شود</h4><pre id="pv"></pre></div>
+  <div class="err" id="err"></div>
+  <button class="go" id="go" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 4.5L2.8 11.6c-.8.3-.8 1.3 0 1.6l4.7 1.6 1.8 5.5c.2.6 1 .8 1.4.3l2.6-2.5 4.7 3.5c.6.4 1.4.1 1.6-.6l3-14.4c.2-.9-.7-1.6-1.1-1.1z"/></svg>ورود به پیوی مشاور و رزرو</button>
+  <button class="cp" id="cp" type="button">کپی متن پیام</button>
+  <p class="hint">مشاور: <b id="hid"></b><br>اگر تلگرام پیام را پر نکرد، متن را کپی کن و دستی بفرست.</p>
+</div>
+<script src="./data.js"></script>
+<script>
+var tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){try{tg.ready()}catch(e){} try{tg.expand()}catch(e){} try{tg.setHeaderColor("#050507")}catch(e){} try{tg.setBackgroundColor("#050507")}catch(e){} try{tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(e){}
+  try{ if(tg.BackButton){tg.BackButton.show();tg.BackButton.onClick(function(){location.href="./consulting.html"})} }catch(e){} }
+function en(s){return String(s==null?"":s).replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-1776}).replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632})}
+function esc(s){return en(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var C=(window.CLASSLINE_DATA||{}).consulting||{plans:[]};
+var HANDLE=(C.telegram||"MAMADAM_AK").replace(/^@/,"");
+document.getElementById("hid").textContent="@"+HANDLE;
+var IC={rocket:'<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M12 15l-3-3a22 22 0 0 1 2-4 12 12 0 0 1 9-5c0 3-1 7-5 11a22 22 0 0 1-4 2z"/><circle cx="15" cy="9" r="1.5"/>',crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',gem:'<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6M12 21L9 9M12 21l3-12"/>'};
+function tints(hex){var m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex||"");if(!m)return"";var r=parseInt(m[1],16),g=parseInt(m[2],16),b=parseInt(m[3],16),o="--t:"+hex+";";[20,35,55].forEach(function(n){o+="--t"+n+":rgba("+r+","+g+","+b+","+(n/100)+");"});return o}
+var GRADES=["دهم","یازدهم","دوازدهم","فارغ‌التحصیل"], FIELDS=["تجربی","ریاضی","انسانی"], TIMES=["صبح","ظهر","عصر","شب"];
+var KEY="cl_resv_v1", S={plan:"",name:"",grade:"",field:"",time:""};
+try{var sv=JSON.parse(localStorage.getItem(KEY)||"null"); if(sv)for(var k in S)if(typeof sv[k]==="string")S[k]=sv[k]}catch(e){}
+var qp=(location.search.match(/[?&]plan=([^&]+)/)||[])[1]; if(qp){qp=decodeURIComponent(qp); if(C.plans.some(function(p){return p.id===qp}))S.plan=qp}
+try{ if(!S.name&&tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user){var u=tg.initDataUnsafe.user;S.name=((u.first_name||"")+" "+(u.last_name||"")).trim()} }catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+document.getElementById("plans").innerHTML=C.plans.map(function(p){
+  return '<button type="button" class="pk" role="radio" data-id="'+esc(p.id)+'" style="'+tints(p.tint)+'"><span class="rd"></span>'+
+    '<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(IC[p.icon]||IC.gem)+'</svg></span>'+
+    '<span class="mt"><div class="nm">'+esc(p.name)+'</div><div class="tg2">'+esc(p.tagline||"")+'</div></span>'+
+    '<span class="pr"><b>'+esc(p.price)+'</b><span>'+esc(p.unit||"")+'</span></span></button>';
+}).join("");
+function chips(id,arr,key){document.getElementById(id).innerHTML=arr.map(function(x){return '<button type="button" class="o" role="radio" data-k="'+key+'" data-v="'+esc(x)+'">'+esc(x)+'</button>'}).join("")}
+chips("grade",GRADES,"grade");chips("field",FIELDS,"field");chips("time",TIMES,"time");
+var nm=document.getElementById("nm"); nm.value=S.name;
+
+function planOf(){return C.plans.filter(function(p){return p.id===S.plan})[0]}
+function msg(){
+  var p=planOf(), L=["سلام وقت بخیر","می‌خواهم مشاوره رزرو کنم."];
+  L.push("پکیج: "+(p?p.name+" ("+en(p.price)+" تومان در ماه)":"—"));
+  L.push("نام: "+(S.name||"—")); L.push("پایه: "+(S.grade||"—")); L.push("رشته: "+(S.field||"—")); L.push("زمان مناسب تماس: "+(S.time||"—"));
+  L.push("(ارسال‌شده از مینی‌اپ کلاس‌لاین)");
+  return L.join("\n");
+}
+function valid(){return !!(planOf()&&S.name.trim().length>=2&&S.grade&&S.field)}
+function paint(){
+  [].forEach.call(document.querySelectorAll(".pk"),function(b){b.setAttribute("aria-checked",b.dataset.id===S.plan?"true":"false")});
+  [].forEach.call(document.querySelectorAll(".o"),function(b){b.setAttribute("aria-checked",S[b.dataset.k]===b.dataset.v?"true":"false")});
+  document.getElementById("pv").textContent=msg();
+  var s1=!!planOf(), s2=S.name.trim().length>=2&&!!S.grade&&!!S.field;
+  document.getElementById("s1").classList.toggle("on",true);
+  document.getElementById("s2").classList.toggle("on",s1&&s2);
+  document.getElementById("s3").classList.toggle("on",valid());
+  document.getElementById("go").disabled=!valid();
+  document.getElementById("err").textContent="";
+}
+document.getElementById("plans").onclick=function(e){var b=e.target.closest(".pk");if(!b)return;S.plan=b.dataset.id;save();paint()};
+["grade","field","time"].forEach(function(id){document.getElementById(id).onclick=function(e){var b=e.target.closest(".o");if(!b)return;S[b.dataset.k]=(S[b.dataset.k]===b.dataset.v&&b.dataset.k==="time")?"":b.dataset.v;save();paint()}});
+nm.oninput=function(){S.name=nm.value;save();paint()};
+
+function openTg(u){
+  try{ if(tg&&tg.openTelegramLink){tg.openTelegramLink(u);return} }catch(e){}
+  window.open(u,"_blank");
+}
+document.getElementById("go").onclick=function(){
+  if(!valid()){document.getElementById("err").textContent="پکیج، نام، پایه و رشته را کامل کن.";return}
+  openTg("https://t.me/"+HANDLE+"?text="+encodeURIComponent(msg()));
+};
+document.getElementById("cp").onclick=function(){
+  var t=msg(), b=this, ok=function(){b.textContent="کپی شد ✓";setTimeout(function(){b.textContent="کپی متن پیام"},1800)};
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb);return} }catch(e){}
+  fb();
+  function fb(){var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){b.textContent="متن را دستی انتخاب کن"}document.body.removeChild(a)}
+};
+paint();
+</script>
+</body>
+</html>

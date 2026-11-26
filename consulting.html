@@ -68,7 +68,7 @@ h1{font-size:clamp(26px,7vw,38px);font-weight:900;margin:6px 0 4px;background:li
   <p class="lead" id="sub"></p>
   <div id="plans"></div>
   <section class="why" id="why"></section>
-  <p class="sub-note">برای ثبت‌نام یا پرسش درباره هر پکیج، دکمه ثبت‌نام را بزن.</p>
+  <p class="sub-note">برای رزرو، دکمه زیر هر پکیج را بزن و به پیوی مشاور برو.</p>
 </div>
 <script src="./data.js"></script>
 <script>
@@ -105,9 +105,9 @@ else{
       '<div class="ph"><div class="pi">'+svg(p.icon,1.7)+'</div><div><div class="pn">'+esc(p.name)+'</div><div class="pt">'+esc(p.tagline||"")+'</div></div></div>'+
       '<div class="price"><b>'+esc(p.price)+'</b><span>'+esc(p.unit||"")+'</span></div>'+
       '<ul class="ft">'+(p.features||[]).map(function(f){return '<li>'+CHECK+'<span>'+esc(f)+'</span></li>'}).join("")+'</ul>'+
-      '<button class="cta'+(dark?' dark':'')+'" type="button" data-n="'+esc(p.name)+'">'+esc(C.contactLabel||"ثبت‌نام")+'</button></article>';
+      '<button class="cta'+(dark?' dark':'')+'" type="button" data-p="'+esc(p.id)+'">'+esc(C.contactLabel||"ثبت‌نام")+'</button></article>';
   }).join("");
-  document.getElementById("plans").addEventListener("click",function(e){var b=e.target.closest(".cta");if(b)go(C.contactUrl||"https://t.me/CLASSLINE_COM")});
+  document.getElementById("plans").addEventListener("click",function(e){var b=e.target.closest(".cta");if(b)location.href="./reserve.html?plan="+encodeURIComponent(b.dataset.p)});
   if(C.why&&C.why.length)document.getElementById("why").innerHTML='<h2>'+svg("star",2)+esc(C.whyTitle||"چرا CLASSLINE؟")+'</h2><ul>'+C.why.map(function(w){return '<li>'+CHECK+'<span>'+esc(w)+'</span></li>'}).join("")+'</ul>';
   else document.getElementById("why").style.display="none";
 }
