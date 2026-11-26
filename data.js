@@ -17,7 +17,7 @@ window.CLASSLINE_DATA = {
       title: "مشاوره اختصاصی",
       description: "پکیج‌های مشاوره کنکور با مشاور اختصاصی",
       items: [
-        { title: "رزرو مشاوره", description: "پکیج را انتخاب کن، مشخصاتت را بنویس و مستقیم به پیوی مشاور برو.", url: "./reserve.html", icon: "planner", tint: "#ff2a3d", tag: "جدید", noBig: true },
+        { title: "رزرو مشاوره", description: "پکیج را انتخاب کن، مشخصاتت را بنویس و مستقیم به پیوی مشاور برو.", url: "./reserve.html", icon: "planner", tint: "#ff2a3d", noBig: true },
         { title: "پکیج‌های مشاوره اختصاصی CLASSLINE", description: "PRIME، ELITE و LEGEND؛ یک مسیر اختصاصی تا موفقیت در کنکور.", url: "./consulting.html", icon: "coach", tint: "#f5b301", noBig: true }
       ]
     },
@@ -26,7 +26,7 @@ window.CLASSLINE_DATA = {
       title: "آرشیو آزمون‌ها",
       description: "آزمون‌های آزمایشی به تفکیک مؤسسه و پایه تحصیلی",
       items: [
-        { title: "آرشیو آزمون ماز | دوازدهم تجربی", description: "تمامی آزمون‌های مؤسسه ماز پایه دوازدهم تجربی سال تحصیلی 1405–1406، به تفکیک تاریخ برگزاری.", url: "https://t.me/CLASSLINE_COM/3144", tag: "ماز" },
+        { title: "آرشیو آزمون ماز | دوازدهم تجربی", description: "تمامی آزمون‌های مؤسسه ماز پایه دوازدهم تجربی سال تحصیلی 1405–1406، به تفکیک تاریخ برگزاری.", url: "https://t.me/CLASSLINE_COM/3144", tag: "ماز", noBig: true },
         { title: "آرشیو آزمون خیلی سبز | دوازدهم تجربی", description: "تمامی آزمون‌های مؤسسه خیلی سبز پایه دوازدهم تجربی سال تحصیلی 1405–1406، به تفکیک تاریخ برگزاری.", url: "https://t.me/CLASSLINE_COM/3165", tag: "خیلی سبز" },
         { title: "آرشیو آزمون قلم‌چی | دوازدهم تجربی", description: "تمامی آزمون‌های مؤسسه قلم‌چی پایه دوازدهم تجربی سال تحصیلی 1405–1406، به تفکیک تاریخ برگزاری.", url: "https://t.me/CLASSLINE_COM/3189", tag: "قلم‌چی" }
       ]
