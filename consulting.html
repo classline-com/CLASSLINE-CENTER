@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>پکیج‌های مشاوره | کلاس‌لاین</title>
+<meta name="theme-color" content="#050507">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+
+:root{--bg:#050507;--red:#ff2a3d;--line:rgba(255,255,255,.1);--text:#f5f2f2;--mut:#a99ea0;--ok:#22c55e;--warn:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{overflow-x:hidden}
+body{font-family:Vazirmatn,Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;min-height:100dvh;-webkit-text-size-adjust:100%;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+.bg{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;overflow:hidden;transform:translateZ(0);pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);animation:fl 16s ease-in-out infinite}
+.bg i:nth-child(1){width:520px;height:520px;background:#c1121f;opacity:.45;top:-220px;right:-120px}
+.bg i:nth-child(2){width:380px;height:380px;background:#4a0610;opacity:.8;bottom:-140px;left:-140px;animation-delay:-6s}
+.bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:46px 46px;opacity:.2;-webkit-mask-image:radial-gradient(ellipse at 50% 0,#000 5%,transparent 65%);mask-image:radial-gradient(ellipse at 50% 0,#000 5%,transparent 65%)}
+@keyframes fl{50%{transform:translate(40px,30px) scale(1.12)}}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#fff;background:rgba(255,255,255,.07);border:1px solid var(--line);height:38px;padding:0 14px;border-radius:12px}
+.back svg{width:16px}
+.top img{height:26px;display:block;filter:drop-shadow(0 0 12px rgba(255,42,61,.5))}
+h1{font-size:clamp(26px,7vw,38px);font-weight:900;margin:6px 0 4px;background:linear-gradient(180deg,#fff 30%,#ff8a95 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:13px;line-height:1.9}
+
+.hero-t{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:2px;color:#ffd0d5;direction:ltr;border:1px solid rgba(255,42,61,.4);background:rgba(255,42,61,.1);padding:5px 12px;border-radius:30px}
+.plan{--t:#ff2a3d;--t12:rgba(255,42,61,.12);--t20:rgba(255,42,61,.2);--t35:rgba(255,42,61,.35);--t55:rgba(255,42,61,.55);
+  position:relative;margin-top:16px;padding:20px 18px 18px;border-radius:26px;overflow:hidden;border:1px solid var(--t35);
+  background:linear-gradient(160deg,var(--t20),rgba(255,255,255,.04) 55%);animation:in .6s both}
+.plan::before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,var(--t35),transparent 65%);top:-120px;left:-60px;pointer-events:none}
+.plan:hover{border-color:var(--t55);box-shadow:0 24px 50px -26px var(--t)}
+.ph{position:relative;display:flex;align-items:center;gap:14px}
+.pi{flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;color:var(--t);background:var(--t20);border:1px solid var(--t55);box-shadow:0 0 26px -6px var(--t)}
+.pi svg{width:29px;height:29px;filter:drop-shadow(0 0 7px var(--t))}
+.pn{font:900 19px/1.3 Arial,sans-serif;direction:ltr;text-align:right;color:#fff;letter-spacing:.5px}
+.pt{font-size:12.5px;color:var(--mut);margin-top:3px}
+.price{position:relative;display:flex;align-items:baseline;gap:8px;margin:16px 0 4px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.price b{font:900 30px/1 Arial,sans-serif;color:var(--t);text-shadow:0 0 18px var(--t35)}
+.price span{font-size:12.5px;color:var(--mut)}
+.ft{position:relative;list-style:none;margin:12px 0 4px}
+.ft li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:13.3px;line-height:1.85;border-bottom:1px dashed rgba(255,255,255,.07)}
+.ft li:last-child{border-bottom:0}
+.ft svg{flex:none;width:19px;height:19px;margin-top:3px;color:var(--t)}
+.cta{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;margin-top:14px;font:inherit;font-size:14px;font-weight:800;color:#fff;border:0;border-radius:15px;cursor:pointer;background:var(--t);background:linear-gradient(135deg,var(--t),var(--t));box-shadow:0 12px 28px -12px var(--t);transition:.2s}
+.cta:active{transform:scale(.98)}
+.cta.dark{color:#1a1200}
+.why{margin-top:22px;padding:18px;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.why h2{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.why h2 svg{width:20px;color:#f5b301}
+.why li{display:flex;gap:10px;padding:8px 0;font-size:13.3px;line-height:1.9;list-style:none}
+.why li svg{flex:none;width:19px;height:19px;margin-top:3px;color:#22c55e}
+.sub-note{margin-top:14px;text-align:center;font-size:11.5px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i></div>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>بازگشت</a>
+    <img src="assets/logo.png" alt="CLASSLINE" onerror="this.onerror=null;this.src='assets/classline-logo.webp'">
+  </div>
+  <span class="hero-t">PRIVATE CONSULTING</span>
+  <h1 id="title" style="margin-top:12px"></h1>
+  <p class="lead" id="sub"></p>
+  <div id="plans"></div>
+  <section class="why" id="why"></section>
+  <p class="sub-note">برای ثبت‌نام یا پرسش درباره هر پکیج، دکمه ثبت‌نام را بزن.</p>
+</div>
+<script src="./data.js"></script>
+<script>
+var tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){try{tg.ready()}catch(e){} try{tg.expand()}catch(e){} try{tg.setHeaderColor("#050507")}catch(e){} try{tg.setBackgroundColor("#050507")}catch(e){} try{tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(e){}
+  try{ if(tg.BackButton){tg.BackButton.show();tg.BackButton.onClick(function(){location.href="./"})} }catch(e){} }
+function en(s){return String(s==null?"":s).replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-1776}).replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632})}
+function esc(s){return en(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function go(u){
+  try{
+    if (tg && /^https?:\/\/(t|telegram)\.me\//i.test(u) && tg.openTelegramLink) return tg.openTelegramLink(u);
+    if (tg && tg.openLink) return tg.openLink(u);
+  }catch(e){}
+  window.open(u,"_blank");
+}
+var C=(window.CLASSLINE_DATA||{}).consulting;
+var IC={
+  rocket:'<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M12 15l-3-3a22 22 0 0 1 2-4 12 12 0 0 1 9-5c0 3-1 7-5 11a22 22 0 0 1-4 2z"/><circle cx="15" cy="9" r="1.5"/>',
+  crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+  gem:'<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6M12 21L9 9M12 21l3-12"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'
+};
+function svg(n,sw){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(sw||1.8)+'" stroke-linecap="round" stroke-linejoin="round">'+(IC[n]||IC.star)+'</svg>'}
+var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg>';
+function tints(hex){var m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex||"");if(!m)return"";var r=parseInt(m[1],16),g=parseInt(m[2],16),b=parseInt(m[3],16),o="--t:"+hex+";";
+  [12,20,35,55].forEach(function(n){o+="--t"+n+":rgba("+r+","+g+","+b+","+(n/100)+");"});return o}
+if(!C||!C.plans){document.getElementById("plans").innerHTML='<p class="lead" style="margin-top:20px">محتوایی برای نمایش نیست.</p>'}
+else{
+  document.getElementById("title").textContent=en(C.title||"");
+  document.getElementById("sub").textContent=en(C.subtitle||"");
+  document.getElementById("plans").innerHTML=C.plans.map(function(p,i){
+    var dark=/^#(f5|38)/i.test(p.tint||"");
+    return '<article class="plan" style="'+tints(p.tint)+'animation-delay:'+(i*120)+'ms">'+
+      '<div class="ph"><div class="pi">'+svg(p.icon,1.7)+'</div><div><div class="pn">'+esc(p.name)+'</div><div class="pt">'+esc(p.tagline||"")+'</div></div></div>'+
+      '<div class="price"><b>'+esc(p.price)+'</b><span>'+esc(p.unit||"")+'</span></div>'+
+      '<ul class="ft">'+(p.features||[]).map(function(f){return '<li>'+CHECK+'<span>'+esc(f)+'</span></li>'}).join("")+'</ul>'+
+      '<button class="cta'+(dark?' dark':'')+'" type="button" data-n="'+esc(p.name)+'">'+esc(C.contactLabel||"ثبت‌نام")+'</button></article>';
+  }).join("");
+  document.getElementById("plans").addEventListener("click",function(e){var b=e.target.closest(".cta");if(b)go(C.contactUrl||"https://t.me/CLASSLINE_COM")});
+  if(C.why&&C.why.length)document.getElementById("why").innerHTML='<h2>'+svg("star",2)+esc(C.whyTitle||"چرا CLASSLINE؟")+'</h2><ul>'+C.why.map(function(w){return '<li>'+CHECK+'<span>'+esc(w)+'</span></li>'}).join("")+'</ul>';
+  else document.getElementById("why").style.display="none";
+}
+</script>
+</body>
+</html>
